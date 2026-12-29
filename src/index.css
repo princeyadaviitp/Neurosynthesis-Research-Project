@@ -1,0 +1,170 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-ns-canvas: var(--ns-canvas);
+  --color-ns-surface: var(--ns-surface);
+  --color-ns-surface-elevated: var(--ns-surface-elevated);
+  --color-ns-border: var(--ns-border);
+  --color-ns-ink: var(--ns-ink);
+  --color-ns-muted: var(--ns-muted);
+  --color-ns-subtle: var(--ns-subtle);
+  --color-ns-accent: var(--ns-accent);
+  --color-ns-accent-strong: var(--ns-accent-strong);
+  --color-ns-accent-soft: var(--ns-accent-soft);
+  --color-ns-teal: var(--ns-teal);
+  --color-ns-violet: var(--ns-violet);
+  --color-ns-warning: var(--ns-warning);
+  --color-ns-danger: var(--ns-danger);
+  --color-ns-danger-soft: var(--ns-danger-soft);
+}
+
+:root {
+  --ns-canvas: #f5f7fa;
+  --ns-surface: #ffffff;
+  --ns-surface-elevated: #eef2f6;
+  --ns-border: #dbe2ec;
+  --ns-ink: #0f172a;
+  --ns-muted: #475569;
+  --ns-subtle: #64748b;
+  --ns-accent: #0891b2;
+  --ns-accent-strong: #0e7490;
+  --ns-accent-soft: rgba(8, 145, 178, 0.1);
+  --ns-teal: #0d9488;
+  --ns-violet: #6d28d9;
+  --ns-warning: #b45309;
+  --ns-danger: #b91c1c;
+  --ns-danger-soft: rgba(185, 28, 28, 0.08);
+  color-scheme: light;
+}
+
+.dark {
+  --ns-canvas: #070b14;
+  --ns-surface: #0e1525;
+  --ns-surface-elevated: #141d31;
+  --ns-border: #1e2a42;
+  --ns-ink: #e8eef7;
+  --ns-muted: #9eb0c7;
+  --ns-subtle: #788ba5;
+  --ns-accent: #22d3ee;
+  --ns-accent-strong: #0e7490;
+  --ns-accent-soft: rgba(34, 211, 238, 0.11);
+  --ns-teal: #2dd4bf;
+  --ns-violet: #a78bfa;
+  --ns-warning: #f59e0b;
+  --ns-danger: #f87171;
+  --ns-danger-soft: rgba(248, 113, 113, 0.12);
+  color-scheme: dark;
+}
+
+/* Migraine-friendly ultra-low-light, warm dimmed, low-motion accessibility mode */
+.migraine-mode {
+  --ns-canvas: #141210;
+  --ns-surface: #1c1916;
+  --ns-surface-elevated: #24201c;
+  --ns-border: #332d27;
+  --ns-ink: #d4cabf;
+  --ns-muted: #a3978a;
+  --ns-subtle: #82766a;
+  --ns-accent: #8fb3a8;
+  --ns-accent-strong: #73998e;
+  --ns-accent-soft: rgba(143, 179, 168, 0.12);
+  --ns-teal: #8fb3a8;
+  --ns-violet: #a699b5;
+  --ns-warning: #c9a675;
+  --ns-danger: #c9857d;
+  --ns-danger-soft: rgba(201, 133, 125, 0.12);
+  color-scheme: dark;
+}
+
+.migraine-mode *,
+.migraine-mode *::before,
+.migraine-mode *::after,
+.reduced-motion *,
+.reduced-motion *::before,
+.reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html,
+body {
+  font-family: var(--font-sans);
+  background-color: var(--ns-canvas);
+  color: var(--ns-ink);
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Dark mode optical weight compensation */
+.dark body {
+  letter-spacing: 0.005em;
+}
+
+/* Clean custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--ns-canvas);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--ns-border);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ns-subtle);
+}
+
+/* Print / PDF Summary styling */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body,
+  .dark,
+  .migraine-mode {
+    --ns-canvas: #ffffff !important;
+    --ns-surface: #ffffff !important;
+    --ns-surface-elevated: #f8fafc !important;
+    --ns-border: #cbd5e1 !important;
+    --ns-ink: #0f172a !important;
+    --ns-muted: #334155 !important;
+    --ns-subtle: #475569 !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  .print-card {
+    border: 1px solid #cbd5e1 !important;
+    break-inside: avoid;
+  }
+}

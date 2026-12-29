@@ -1,0 +1,6 @@
+{
+  "name": "NeuroSynthesis",
+  "description": "An integrated explainable AI platform for headache and migraine assessment, neurological knowledge exploration, and scientific research.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
